@@ -1,0 +1,146 @@
+=== Lecture 6: Version Control (Git) ===
+ex1: Pro Git already read in full 2026-12-15 (all 10 chapters, pro-git/notes.md) — data model below relates commands to it.
+-- Data model demo (lecture example tree) --
+$ 
+mkdir -p /tmp/git-model-demo/foo && cd /tmp/git-model-demo && git init -q -b main
+git config user.name Muse && git config user.email muse@local
+echo 'hello world' > foo/bar.txt
+echo 'git is wonderful' > baz.txt
+git add . && git commit -qm 'snapshot 1'
+echo "HEAD tree:"; git cat-file -p HEAD^{tree}
+echo "baz.txt blob:"; git cat-file -p HEAD:baz.txt
+echo "commit object:"; git cat-file -p HEAD | head -6
+echo "hash-object of same content:"; echo 'git is wonderful' | git hash-object --stdin
+
+HEAD tree:
+100644 blob 4448adbf7ecd394f42ae135bbeed9676e894af85	baz.txt
+040000 tree c68d233a33c5c06e0340e4c224f0afca87c8ce87	foo
+baz.txt blob:
+git is wonderful
+commit object:
+tree 698281bc680d1995c5f4caaf3359721a5a58d48d
+author Muse <muse@local> 1797387431 +0000
+committer Muse <muse@local> 1797387431 +0000
+
+snapshot 1
+hash-object of same content:
+4448adbf7ecd394f42ae135bbeed9676e894af85
+$ 
+cd /tmp/git-model-demo
+git checkout -qb feature && echo feature > f.txt && git add . && git commit -qm 'feature'
+git checkout -q main && echo main-work > m.txt && git add . && git commit -qm 'main work'
+git merge -q --no-ff feature -m 'merge feature'
+echo "merge commit parents:"; git cat-file -p HEAD | grep -c '^parent'
+git log --all --graph --decorate --oneline
+echo "refs are files pointing at hashes:"; cat .git/refs/heads/main; cat .git/HEAD
+
+merge commit parents:
+2
+*   55592c9 (HEAD -> main) merge feature
+|\  
+| * 938afa2 (feature) feature
+* | 0f17be2 main work
+|/  
+* aafa331 snapshot 1
+refs are files pointing at hashes:
+55592c9affb785414b693a23162407a60afe318c
+ref: refs/heads/main
+-- ex2: missing-semester/missing-semester clone --
+$ cd /tmp/missing-semester-clone && git log --oneline | wc -l && git log --all --graph --decorate --oneline | head -12
+861
+* 1d695c9 (HEAD -> master, origin/master, origin/HEAD) Fix overflow and horizontal scroll on mobile
+*   3eb1730 Merge branch 'ma1anga/fix/lecture-typos-and-accuracy'
+|\  
+| * ba3ac7f Fix lecture wording and Python packaging explanation
+|/  
+*   80fd81c Merge pull request #406 from missing-semester-my/l10n-my
+|\  
+| * 14c03df ADD Burmese Translation URL: missing-semester-my.github.io
+|/  
+*   664a332 Merge branch 'ags-thomas/master'
+|\  
+| * e35b552 fix: os customization, tiling window management phrasing
+$ cd /tmp/missing-semester-clone && git log -1 --format='%h %an %ad %s' --date=short -- README.md
+49f676c Anish Athalye 2026-04-25 Tweak text about license
+last README.md modifier (git log -- README.md): see line above
+$ cd /tmp/missing-semester-clone && grep -n 'collections:' _config.yml && git blame -L $(grep -n 'collections:' _config.yml | cut -d: -f1),+1 _config.yml
+19:collections:
+a88b4eac (Anish Athalye 2020-01-17 15:26:30 -0500 19) collections:
+$ cd /tmp/missing-semester-clone && git show -s --format='%H %an %ad %s' a88b4eac
+a88b4eac326483e29bdac5ee0a39b180948ae7fc Anish Athalye Fri Jan 17 15:26:30 2020 -0500 Redo lectures as a collection
+collections: line commit message = last field above
+-- ex4: stash --
+$ 
+cd /tmp/missing-semester-clone && git checkout -q -- README.md
+echo 'lecture06 stash experiment' >> README.md
+git status --porcelain
+git stash push -m 'lecture06 experiment'
+echo 'after stash:'; git status --porcelain; echo '(clean)'
+git log --all --oneline | head -3
+echo 'stash list:'; git stash list
+git stash pop
+git diff --stat
+git checkout -q -- README.md
+echo 'restored clean:'; git status --porcelain; echo '(clean)'
+
+ M README.md
+Saved working directory and index state On master: lecture06 experiment
+after stash:
+(clean)
+426cd54 On master: lecture06 experiment
+c23ed8b index on master: 1d695c9 Fix overflow and horizontal scroll on mobile
+1d695c9 Fix overflow and horizontal scroll on mobile
+stash list:
+stash@{0}: On master: lecture06 experiment
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (426cd5458f896fbeaff6698c5201d0d12b721548)
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+restored clean:
+(clean)
+-- ex3: purge secret.txt from history (filter-branch; filter-repo absent) --
+$ 
+mkdir -p /tmp/git-secret-demo && cd /tmp/git-secret-demo && git init -q -b main
+git config user.name Muse && git config user.email muse@local
+echo 'public' > app.txt && git add . && git commit -qm 'add app'
+echo 'SECRET-DO-NOT-SHARE' > secret.txt && git add . && git commit -qm 'oops secret'
+echo 'more' >> app.txt && git add . && git commit -qm 'more app'
+echo 'before purge, commits touching secret.txt:'; git log --all --oneline -- secret.txt | wc -l
+FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --force --index-filter \
+  'git rm -q --cached --ignore-unmatch secret.txt' --prune-empty --tag-name-filter cat -- --all >/dev/null 2>&1
+rm -rf .git/refs/original/ && git reflog expire --expire=now --all && git gc -q --prune=now
+echo 'after purge, commits touching secret.txt:'; git log --all --oneline -- secret.txt | wc -l
+echo 'secret in any reachable object:'; git grep -l SECRET $(git rev-list --all) 2>/dev/null || echo none
+git log --all --graph --decorate --oneline
+
+before purge, commits touching secret.txt:
+1
+after purge, commits touching secret.txt:
+0
+secret in any reachable object:
+none
+* 8b42add (HEAD -> main) more app
+* 113529d add app
+lesson: hashes rewritten; if already pushed, secret is compromised — rotate it, force-push alone is not enough (Pro Git Ch7).
+-- ex5/ex6: alias + global ignore --
+$ touch ~/.gitconfig && GIT_CONFIG_GLOBAL=$HOME/.gitconfig git config --global alias.graph 'log --all --graph --decorate --oneline'
+$ cp /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/gitignore_global ~/.gitignore_global && GIT_CONFIG_GLOBAL=$HOME/.gitconfig git config --global core.excludesfile ~/.gitignore_global
+$ GIT_CONFIG_GLOBAL=$HOME/.gitconfig git config --global --list; cd ~/workspace/cs-curriculum && GIT_CONFIG_GLOBAL=$HOME/.gitconfig git graph | head -5
+alias.graph=log --all --graph --decorate --oneline
+core.excludesfile=/home/hatch/.gitignore_global
+* 72f6216 (HEAD -> master) Add root README: bilingual route overview, rules, Module 0 progress (Missing Semester 4/11, Pro Git done), 26-module table
+* e9c60c4 Module 0 lectures 3-4: Vim editors (nvim install, ctrlp, fizzbuzz fix, XML->JSON macros) + data wrangling (regex, words 10023, sed -i, boot log, glacier CSV), bilingual notes
+* 46b1897 Pro Git: finish all 10 chapters via progit2 source, add rerere/bundle/replace/subtree/packfile exercises
+* 1d900e6 Module 0 Pro Git: read Ch1/3/8 full, Ch5-7 partial (429 rate limit, Ch2/4/9/10 pending), 92-command hands-on log, bilingual notes
+* 1b47545 Module 0 evening: install Go/JDK/TinyTeX, java/go/latex hello worlds verified
+$ cd /tmp/git-model-demo && touch .DS_Store scratch.swp && GIT_CONFIG_GLOBAL=$HOME/.gitconfig git status --porcelain; echo '(ignored files absent above)'
+(ignored files absent above)
+ex7 fork + PR on GitHub: BLOCKED, needs user's GitHub account (same blocker as cs-curriculum push; local fork/PR flow simulated 2026-12-15 in pro-git practice).

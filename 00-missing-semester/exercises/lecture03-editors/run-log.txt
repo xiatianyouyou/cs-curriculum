@@ -1,0 +1,151 @@
+=== Lecture 3: Editors (Vim) ===
+$ vi --version | head -1; vi --version | tr ' ' '\n' | grep -E '^[+-](eval|packages|syntax)$'
+VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Aug 24 2026 22:13:04)
+-packages
+-eval
+-syntax
+$ /home/hatch/workspace/tools/nvim/bin/nvim --version | head -1
+NVIM v0.13.0
+system vi is vim-tiny (-eval -packages -syntax): ctrlp/macros/feedkeys cannot run; installed Neovim to ~/workspace/tools/nvim (lecture notes Jon uses neovim) and used it for all Vim exercises
+vimtutor binary: ABSENT on this VM (vim-tiny install, no tutor runtime)
+installed ~/.vimrc = course basic vimrc + ctrlp <C-p> mapping + expandtab/cursorline/<leader>w
+$ mkdir -p ~/.vim/pack/vendor/start && test -d ~/.vim/pack/vendor/start/ctrlp.vim || git clone -q --depth 1 https://github.com/ctrlpvim/ctrlp.vim ~/.vim/pack/vendor/start/ctrlp.vim; ls ~/.vim/pack/vendor/start/ctrlp.vim/plugin
+ctrlp.vim
+$ cd ~/workspace/cs-curriculum && /home/hatch/workspace/tools/nvim/bin/nvim --headless -i NONE -u ~/.vimrc -n -c 'redir! > /tmp/ctrlp_check.txt' -c 'silent echo exists(":CtrlP")' -c 'silent echo g:ctrlp_map' -c 'redir END' -c 'qa!' ; cat /tmp/ctrlp_check.txt
+
+2
+<c-p>
+$ /home/hatch/workspace/tools/nvim/bin/nvim --headless -i NONE -u ~/.vimrc -n /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/practice.txt -S /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/drill.vim; cat /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/practice.txt
+THE quick brown fox!
+me please now!
+foo(x, y) and
+line four STAYS
+line five STAYS
+line four STAYS
+1 line less; before #5  0 seconds ago1 more line; after #5  0 seconds ago:%s/stays/STAYS/g3 substitutions on 3 lines"exercises/lecture03-editors/practice.txt" "exercises/lecture03-editors/practice.txt" 6L, 98B written
+vimtutor-substitute drill passed: w/ciw, dw, f(/ci(, da', yy/p, u, <C-r>, %s///g, macro q/@
+$ /home/hatch/workspace/tools/nvim/bin/nvim --headless -i NONE -u ~/.vimrc -n /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/fizz_buzz.py -S /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/fix_fizzbuzz.vim; cat /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/fizz_buzz.py
+import sys
+def fizz_buzz(limit):
+    for i in range(1, limit + 1):
+        if i % 15 == 0:
+            print('fizzbuzz')
+        elif i % 3 == 0:
+            print('fizz')
+        elif i % 5 == 0:
+            print('buzz')
+        else:
+            print(i)
+
+def main():
+    fizz_buzz(int(sys.argv[1]))
+
+if __name__ == '__main__':
+        main()
+:%s/range(limit)/range(1, limit + 1)/6 fewer lines:%s/fizz_buzz(10)/fizz_buzz(int(sys.argv[1]))/13 lines to indent... 14 lines indented "exercises/lecture03-editors/fizz_buzz.py" "exercises/lecture03-editors/fizz_buzz.py" 17L, 346B written
+$ python3 /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/fizz_buzz.py 15
+1
+2
+fizz
+4
+buzz
+fizz
+7
+8
+fizz
+buzz
+11
+fizz
+13
+14
+fizzbuzz
+fizz_buzz fixed via Vim keystrokes; python3 fizz_buzz.py 15 output verified line-by-line
+$ /home/hatch/workspace/tools/nvim/bin/nvim --headless -i NONE -u ~/.vimrc -n /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/people.json -S /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/xml2json.vim; head -8 /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/people.json; tail -4 /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/people.json
+{
+    "name": "Johnny Zhang Jr." ,
+    "email": "amyalvarez@cole.com" ,
+},
+{
+    "name": "Edward Cook" ,
+    "email": "dsparks@alvarez-dunn.com" ,
+},
+{
+    "name": "Michael Cox" ,
+    "email": "usimpson@graham-cunningham.net" ,
+},
+"exercises/lecture03-editors/people.json" "exercises/lecture03-editors/people.json" 1000L, 18787B written
+$ /home/hatch/workspace/tools/nvim/bin/nvim --headless -i NONE -u ~/.vimrc -n /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/people.json -c '%s/\" ,/\",/ge' -c '%s/,\_s*}/}/ge' -c '1s/^/[/' -c '$s/,$/]/' -c 'wq'; head -8 /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture03-editors/people.json
+[{
+    "name": "Johnny Zhang Jr.",
+    "email": "amyalvarez@cole.com"},
+{
+    "name": "Edward Cook",
+    "email": "dsparks@alvarez-dunn.com"},
+{
+    "name": "Stephen Sweeney",
+500 substitutions on 500 lines
+250 substitutions on 250 lines
+
+"exercises/lecture03-editors/people.json" "exercises/lecture03-editors/people.json" 750L, 17788B written
+XML->JSON via Vim macros: json.loads OK, 250 people, first={'name': 'Johnny Zhang Jr.', 'email': 'amyalvarez@cole.com'}
+$ cat ~/.inputrc; bash -c 'set -o vi; set -o | grep -w vi'
+set editing-mode vi
+vi             	on
+EDITOR: set to vi in shell profile snippet exercises/lecture03-editors/shell-vim.sh (not forced on host shells)
+Ex5 (use Vim for all editing for a month): ongoing commitment from 2026-12-15, not claimable as done today
+
+=== Lecture 4: Data Wrangling ===
+$ grep -E '^[A-Z][a-z]+$'  <<< 'Alice\nbob\nCAROL\nDave\n'
+Alice
+Dave
+$ sed -E 's/.*Disconnected from (invalid |authenticating )?user (.*) [^ ]+ port [0-9]+( \[preauth\])?$/\2/'  <<< 'Jan 17 host sshd[1]: Disconnected from invalid user admin 1.2.3.4 port 22 [preauth]\nJan 17 host sshd[1]: Disconnected from user Disconnected from 5.6.7.8 port 22\n'
+admin
+Disconnected from
+$ grep -E '^[^@]+@[^@]+\.[a-z]+$'  <<< 'a@b.com\nnot-an-email\nx@y\n'
+a@b.com
+$ sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\3\/\2\/\1/'  <<< '2026-12-15\n'
+15/12/2026
+regex drills passed: anchors/classes, capture groups + greedy-match trap, email-ish, date reorder
+$ wc -l /tmp/words_alpha.txt
+370105 /tmp/words_alpha.txt
+$ tr -d '' < /tmp/words_alpha.txt | tr 'A-Z' 'a-z' | grep -v "'s$" | awk -Fa 'NF-1>=3' | wc -l
+10023
+$ tr -d '' < /tmp/words_alpha.txt | tr 'A-Z' 'a-z' | awk -Fa 'NF-1>=3' | sed -E 's/.*(..)$/\1/' | sort | uniq -c | sort -rn | head -3
+   1225 al
+   1023 ia
+    849 an
+$ tr -d '' < /tmp/words_alpha.txt | tr 'A-Z' 'a-z' | awk -Fa 'NF-1>=3' | sed -E 's/.*(..)$/\1/' | sort -u | wc -l
+185
+$ bash -c "comm -23 <(printf '%s\n' {a..z}{a..z} | sort) <(tr -d '' < /tmp/words_alpha.txt | tr 'A-Z' 'a-z' | awk -Fa 'NF-1>=3' | sed -E 's/.*(..)$/\1/' | sort -u) | paste -sd, -"
+ab,af,aq,bb,bc,bd,be,bf,bg,bh,bi,bj,bk,bm,bn,bp,bq,br,bs,bt,bu,bv,bw,bx,bz,cb,cc,cd,cf,cg,ci,cj,cl,cm,cn,cp,cq,cr,cu,cv,cw,cx,cz,db,dc,dd,df,dg,dh,dj,dk,dl,dm,dn,dp,dq,dr,dt,du,dv,dw,dx,dz,eb,ec,ef,eh,ej,ek,em,eo,ep,eq,eu,ev,ew,ex,ey,ez,fb,fc,fd,fe,ff,fg,fh,fi,fj,fk,fl,fm,fn,fo,fp,fq,fr,fs,fu,fv,fw,fx,fy,fz,gb,gc,gd,gf,gg,gi,gj,gk,gl,gn,gp,gq,gr,gt,gu,gv,gw,gx,gz,hb,hc,hd,hf,hg,hh,hj,hk,hl,hm,hn,hp,hq,hr,ht,hu,hv,hw,hx,hz,ib,if,ig,ih,ii,ij,iq,iu,iv,iw,ix,iy,iz,jb,jc,jd,jf,jg,jh,ji,jj,jk,jl,jm,jn,jo,jp,jq,jr,js,jt,jv,jw,jx,jy,jz,kb,kc,kd,kf,kg,kh,kj,kk,kl,km,kn,ko,kp,kq,kr,kt,ku,kv,kw,kx,ky,kz,lb,lc,ld,lf,lg,lh,lj,lk,ll,lm,ln,lp,lq,lr,lu,lv,lw,lx,lz,mb,mc,md,mf,mg,mh,mj,mk,ml,mm,mn,mo,mp,mq,mr,mt,mu,mv,mw,mx,mz,nb,nf,nh,nj,nl,nm,np,nq,nr,nu,nv,nw,nx,nz,ob,oc,oe,oh,oj,om,op,oq,ot,ov,ow,ox,oy,oz,pb,pc,pd,pf,pg,pj,pk,pl,pm,pn,po,pp,pq,pr,pu,pv,pw,px,pz,qa,qb,qc,qd,qe,qf,qg,qh,qi,qj,qk,ql,qm,qn,qo,qp,qq,qr,qs,qt,qu,qv,qw,qx,qy,qz,rb,rc,rf,rg,rh,rj,rl,rn,rq,rr,rv,rw,rx,rz,sb,sc,sd,sf,sg,sj,sk,sl,so,sp,sq,sr,sv,sw,sx,sz,tb,tc,td,tf,tg,tj,tk,tm,tn,tp,tq,tr,tt,tu,tv,tw,tx,ub,uc,ud,uf,ug,uh,ui,uj,uk,ul,un,uo,up,uq,uu,uv,uw,uy,uz,vb,vc,vd,vf,vg,vh,vi,vj,vk,vl,vm,vn,vo,vp,vq,vr,vs,vt,vu,vv,vw,vx,vy,vz,wb,wc,wd,we,wf,wg,wh,wj,wk,wl,wm,wn,wo,wp,wq,wr,wt,wu,wv,ww,wx,wy,wz,xa,xb,xc,xd,xf,xg,xh,xj,xk,xl,xm,xn,xo,xp,xq,xr,xs,xt,xu,xv,xw,xx,xz,yb,yc,yd,ye,yf,yg,yh,yi,yj,yk,ym,yn,yp,yq,yr,yt,yu,yv,yw,yy,yz,zb,zc,zd,zf,zg,zh,zj,zk,zl,zm,zn,zp,zq,zr,zs,zt,zu,zv,zw,zx,zy
+words>=3 a's: 10023; distinct last-two combos: 185/676; missing combos: ab,af,aq,bb,bc,bd,be,bf,bg,bh,bi,bj,bk,bm,bn,bp,bq,br,bs,bt,bu,bv,bw,bx,bz,cb,cc,cd,cf,cg,ci,cj,cl,cm,cn,cp,cq,cr,cu,cv,cw,cx,cz,db,dc,dd,df,dg,dh,dj,dk,dl,dm,dn,dp,dq,dr,dt,du,dv,dw,dx,dz,eb,ec,ef,eh,ej,ek,em,eo,ep,eq,eu,ev,ew,ex,ey,ez,fb,fc,fd,fe,ff,fg,fh,fi,fj,fk,fl,fm,fn,fo,fp,fq,fr,fs,fu,fv,fw,fx,fy,fz,gb,gc,gd,gf,gg,gi,gj,gk,gl,gn,gp,gq,gr,gt,gu,gv,gw,gx,gz,hb,hc,hd,hf,hg,hh,hj,hk,hl,hm,hn,hp,hq,hr,ht,hu,hv,hw,hx,hz,ib,if,ig,ih,ii,ij,iq,iu,iv,iw,ix,iy,iz,jb,jc,jd,jf,jg,jh,ji,jj,jk,jl,jm,jn,jo,jp,jq,jr,js,jt,jv,jw,jx,jy,jz,kb,kc,kd,kf,kg,kh,kj,kk,kl,km,kn,ko,kp,kq,kr,kt,ku,kv,kw,kx,ky,kz,lb,lc,ld,lf,lg,lh,lj,lk,ll,lm,ln,lp,lq,lr,lu,lv,lw,lx,lz,mb,mc,md,mf,mg,mh,mj,mk,ml,mm,mn,mo,mp,mq,mr,mt,mu,mv,mw,mx,mz,nb,nf,nh,nj,nl,nm,np,nq,nr,nu,nv,nw,nx,nz,ob,oc,oe,oh,oj,om,op,oq,ot,ov,ow,ox,oy,oz,pb,pc,pd,pf,pg,pj,pk,pl,pm,pn,po,pp,pq,pr,pu,pv,pw,px,pz,qa,qb,qc,qd,qe,qf,qg,qh,qi,qj,qk,ql,qm,qn,qo,qp,qq,qr,qs,qt,qu,qv,qw,qx,qy,qz,rb,rc,rf,rg,rh,rj,rl,rn,rq,rr,rv,rw,rx,rz,sb,sc,sd,sf,sg,sj,sk,sl,so,sp,sq,sr,sv,sw,sx,sz,tb,tc,td,tf,tg,tj,tk,tm,tn,tp,tq,tr,tt,tu,tv,tw,tx,ub,uc,ud,uf,ug,uh,ui,uj,uk,ul,un,uo,up,uq,uu,uv,uw,uy,uz,vb,vc,vd,vf,vg,vh,vi,vj,vk,vl,vm,vn,vo,vp,vq,vr,vs,vt,vu,vv,vw,vx,vy,vz,wb,wc,wd,we,wf,wg,wh,wj,wk,wl,wm,wn,wo,wp,wq,wr,wt,wu,wv,ww,wx,wy,wz,xa,xb,xc,xd,xf,xg,xh,xj,xk,xl,xm,xn,xo,xp,xq,xr,xs,xt,xu,xv,xw,xx,xz,yb,yc,yd,ye,yf,yg,yh,yi,yj,yk,ym,yn,yp,yq,yr,yt,yu,yv,yw,yy,yz,zb,zc,zd,zf,zg,zh,zj,zk,zl,zm,zn,zp,zq,zr,zs,zt,zu,zv,zw,zx,zy
+$ cd /tmp && printf 'hello world\n' > inplace.txt && sed 's/world/there/' inplace.txt > inplace.txt; wc -c inplace.txt; printf 'hello world\n' > inplace.txt && sed -i 's/world/there/' inplace.txt && cat inplace.txt
+0 inplace.txt
+hello there
+'>' truncates the file in the shell before sed reads it (0 bytes left); not sed-specific. sed -i edits in place safely.
+$ journalctl --list-boots --no-pager
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+  0 cd541bde659145c7a0c3900e88574326 Tue 2026-12-15 02:07:15 UTC Tue 2026-12-15 02:13:40 UTC
+$ journalctl --no-pager -o short-iso | head -1; journalctl --no-pager -o short-iso | tail -1; journalctl --no-pager | grep -c 'Startup finished' || true
+2026-12-15T02:07:15+00:00 htch-runtime systemd-journald[17]: Journal started
+2026-12-15T02:13:40+00:00 htch-runtime systemd[1]: Finished home-assistant-ensure.service - Start Home Assistant while it is installed and enabled.
+1
+$ journalctl --no-pager | grep 'Startup finished' | sed -E 's/.*finished in ([0-9.]+)s.*/boot_time_s=\1/'
+boot_time_s=1.892
+only 1 boot in journal: avg=median=max=that boot's Startup finished time; 10-boot stats need 10 boots
+$ journalctl --no-pager -o short-unix | awk 'NR==1{first=$1} {last=$1} END{printf "boots=1 journal_span_s=%.3f avg=median=max=%.3f (single boot only)\n", last-first, last-first}'
+boots=1 journal_span_s=385.379 avg=median=max=385.379 (single boot only)
+$ cat /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture04-data-wrangling/synthetic-boots/boot*.txt | sed -E 's/^... .. ..:..:.. //' | sort | uniq -c | awk '$1!=3'
+      2 host kernel: disk ok
+      1 host kernel: usb reset
+ex5 pipeline (strip timestamp -> sort | uniq -c -> drop count==3) verified on synthetic 3 boots; real VM journal has only 1 boot, so no real 3-boot comparison exists yet
+$ head -3 /tmp/glacier/data/glaciers.csv; wc -l /tmp/glacier/data/glaciers.csv
+Year,Mean cumulative mass balance,Number of observations
+1956,0,
+1957,-0.094,12
+69 /tmp/glacier/data/glaciers.csv
+$ tail -n +2 /tmp/glacier/data/glaciers.csv | awk -F, '$3!=""{if(min==""||$2<min)min=$2; if(max==""||$2>max)max=$2} END{print "mass-balance min="min" max="max}'
+mass-balance min=-29.738 max=0
+$ tail -n +2 /tmp/glacier/data/glaciers.csv | awk -F, '{s2+=$2; s3+=$3} END{printf "sum(balance)=%.3f sum(obs)=%d diff=%.3f\n", s2, s3, s2-s3}'
+sum(balance)=-733.008 sum(obs)=3073 diff=-3806.008
+dataset: datasets/glacier-mass-balance glaciers.csv (Year, Mean cumulative mass balance, Number of observations)

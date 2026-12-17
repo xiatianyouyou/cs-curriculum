@@ -1,0 +1,14 @@
+# ~/.gitconfig — Module 0 Lectures 5-6 (2026-12-16)
+[alias]
+	# Lecture 6 ex5: git graph = log --all --graph --decorate --oneline
+	graph = log --all --graph --decorate --oneline
+	st = status
+	co = checkout
+[core]
+	# Lecture 6 ex6: global ignore file
+	excludesfile = ~/.gitignore_global
+[init]
+	defaultBranch = main
+# Machine-specific identity/settings: put in ~/.gitconfig_local (portability)
+[include]
+	path = ~/.gitconfig_local

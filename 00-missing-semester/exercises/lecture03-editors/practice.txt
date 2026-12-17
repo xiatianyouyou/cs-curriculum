@@ -1,0 +1,6 @@
+THE quick brown fox!
+me please now!
+foo(x, y) and
+line four STAYS
+line five STAYS
+line four STAYS

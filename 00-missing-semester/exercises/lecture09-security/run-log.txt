@@ -1,0 +1,16 @@
+Ex1a 4 dictionary words: 4*log2(100000) = 66.44 bits
+Ex1b 8 alphanumeric chars: 8*log2(62) = 47.63 bits
+Ex1d avg crack @10k/s: words 1.58e+08 years, alnum 126354 days (346 years)
+Ex1c: the 4-word passphrase is stronger (~19 more bits = ~440,000x)
+sha1('hello')/sha1('Hello') match lecture; 1 bit in -> unrelated out
+commitment sha256(r)=08dd38f9df8df595... reveal verifies, flipped r does not (coin toss cannot be re-rolled)
+Ex2 mirror file sha256=14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed
+Ex2 official SHA256SUMS  =14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed
+Ex2 MATCH (12171200 bytes from debian.xfree.com.ar, hash from deb.debian.org)
+KDF pbkdf2-sha256 x600k: 242 ms/guess (deliberately slow); same password + different salt -> different stored hash; verify ok
+Ex3 AES-256-CBC: header b'Salted__', ciphertext 208B vs plaintext 180B, decrypt cmp identical, wrong passphrase fails
+Ex4a SSH ed25519 SHA256:mFm3er660ZGXLeVLDnbIlIp/stznbxUDABDU5BZcuzs: private key passphrase-encrypted (wrong pass rejected), challenge signed via agent, verify Good, tampered challenge rejected
+Ex4b GPG key 0ECFDA02420B6713... generated; Ex4c substitute: encrypt to own public key + decrypt with private key round-trips (emailing Anish not done, see ANSWERS.md)
+Ex4d git commit -S verified by git show --show-signature ('Good signature'); signed tag v9 verified by git tag -v
+
+ALL LECTURE 9 ASSERTIONS PASSED

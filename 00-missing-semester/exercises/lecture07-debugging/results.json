@@ -1,0 +1,41 @@
+{
+ "L7ex1_journal_sudo_lines": 0,
+ "L7ex1_journal_rc": 0,
+ "L7ex2_pdb_breakpoint_inspected": true,
+ "L7ex2_two_bugs": "range(n) index error + swap without temp",
+ "L7ex3_shellcheck_installed": false,
+ "L7ex3_fixed_handles_spaces": true,
+ "L7ex3_bugs": "$(ls) word-splitting, unquoted $f, unquoted regex, echo -e not POSIX, single quotes stop $f expanding",
+ "L7_strace_openat_seen": true,
+ "L7_asan_heap_use_after_free": true,
+ "L7ex5_profile": {
+  "insertion": "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+  "insertion_peak_bytes": 24204,
+  "quick_copy": "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+  "quick_copy_peak_bytes": 125208
+ },
+ "L7ex5_tools_missing": [
+  "perf",
+  "line_profiler",
+  "memory_profiler"
+ ],
+ "L7ex6_fib9": {
+  "value": 34,
+  "fib0_naive": 21,
+  "fib0_memoized": 1,
+  "each_memoized_once": true
+ },
+ "L7ex7_pid_found_by_lsof": 3144,
+ "L7ex7_ss_shows_4444": true,
+ "L7ex8_stress_installed": false,
+ "L7ex8_cpus_allowed": [
+  "0,2",
+  "0,2",
+  "0,2"
+ ],
+ "L7ex8_answer": "3 workers share CPUs 0,2: affinity caps them at 2 cores",
+ "L8ex1_make_incremental_and_clean": true,
+ "L8ex3_precommit_blocks_broken": true,
+ "L8ex3_note": "runtime disables repo git hooks (core.hooksPath=/dev/null); hook script invoked directly",
+ "L8ex4_5_workflows_written_not_enabled": "no GitHub repo yet (same blocker)"
+}

@@ -1,0 +1,2 @@
+# ~/.inputrc — vi editing mode in bash/readline (Lecture 3 ex6, migrated Lecture 5)
+set editing-mode vi

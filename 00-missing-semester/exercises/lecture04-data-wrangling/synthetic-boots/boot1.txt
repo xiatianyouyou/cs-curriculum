@@ -1,0 +1,3 @@
+Dec 11 08:00:01 host systemd[1]: Started session
+Dec 11 08:00:02 host kernel: disk ok
+Dec 11 08:00:03 host systemd[1]: Reached target

@@ -1,0 +1,10 @@
+\documentclass{article}
+\usepackage{graphicx}
+\begin{document}
+Module 0, Lecture 8: metaprogramming. This paper is built by make:
+data.dat and plot.py produce plot-data.png, then pdflatex builds the PDF.
+Touching data.dat rebuilds both steps; touching only this file rebuilds
+just the PDF. \texttt{make clean} removes every rebuildable output.
+
+\includegraphics[width=0.5\textwidth]{plot-data.png}
+\end{document}

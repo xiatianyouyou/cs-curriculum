@@ -1,0 +1,722 @@
+=== Ch1 Getting Started / Ch2 Git Basics ===
+$ git --version
+git version 2.43.0
+[exit 0]
+$ git init -b main
+Initialized empty Git repository in /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice/.git/
+[exit 0]
+$ git config user.name Youyou
+[exit 0]
+$ git config user.email youyou@example.local
+[exit 0]
+$ git config --list --local
+core.repositoryformatversion=0
+core.filemode=true
+core.bare=false
+core.logallrefupdates=true
+user.name=Youyou
+user.email=youyou@example.local
+[exit 0]
+$ git status --short
+?? .gitignore
+?? README.md
+[exit 0]
+$ git add README.md .gitignore
+[exit 0]
+$ git status --short
+A  .gitignore
+A  README.md
+[exit 0]
+$ git commit -m initial commit
+[main (root-commit) defcd4f] initial commit
+ 2 files changed, 2 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+[exit 0]
+$ git diff
+diff --git a/README.md b/README.md
+index daa0b45..489f49b 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,2 @@
+ hello pro git
++line2
+[exit 0]
+$ git add README.md
+[exit 0]
+$ git diff --staged
+diff --git a/README.md b/README.md
+index daa0b45..489f49b 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,2 @@
+ hello pro git
++line2
+[exit 0]
+$ git commit -m add line2
+[main 41e89b3] add line2
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ git log --oneline --decorate --graph --all
+* 41e89b3 (HEAD -> main) add line2
+* defcd4f initial commit
+[exit 0]
+$ git show --stat HEAD
+commit 41e89b3097e0c2167d97fd793e42b538bdf27323
+Author: Youyou <youyou@example.local>
+Date:   Mon Dec 14 20:40:15 2026 +0000
+
+    add line2
+
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ git add README.md
+[exit 0]
+$ git commit -m typo commti
+[main aa763a7] typo commti
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ git commit --amend -m add typo line (amended)
+[main bb1016a] add typo line (amended)
+ Date: Mon Dec 14 20:40:15 2026 +0000
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ git restore README.md
+[exit 0]
+$ git tag -a v1.0 -m version 1.0
+[exit 0]
+$ git tag -l
+v1.0
+[exit 0]
+$ git config alias.st status --short
+[exit 0]
+$ git st
+hatch-git: moved /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice/.git/config to /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice/.git/config.untrusted.1797280815.2723 and kept only the keys git writes itself (1 other entries dropped)
+git: 'st' is not a git command. See 'git --help'.
+
+The most similar commands are
+	status
+	reset
+	stage
+	stash
+[exit 0]
+=== Ch3 Branching ===
+$ git switch -c feature
+Switched to a new branch 'feature'
+[exit 0]
+$ git add feature.txt
+[exit 0]
+$ git commit -m feature: add feature.txt
+[feature 6d01173] feature: add feature.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 feature.txt
+[exit 0]
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+$ git add main.txt
+[exit 0]
+$ git commit -m main: add main.txt
+[main 7decaa5] main: add main.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 main.txt
+[exit 0]
+$ git log --oneline --graph --all
+* 6d01173 feature: add feature.txt
+| * 7decaa5 main: add main.txt
+|/  
+* bb1016a add typo line (amended)
+* 41e89b3 add line2
+* defcd4f initial commit
+[exit 0]
+$ git merge --no-ff feature -m merge feature into main
+Merge made by the 'ort' strategy.
+ feature.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 feature.txt
+[exit 0]
+$ git branch -a
+  feature
+* main
+[exit 0]
+$ git branch -d feature
+Deleted branch feature (was 6d01173).
+[exit 0]
+$ git switch -c topic
+Switched to a new branch 'topic'
+[exit 0]
+$ git add topic.txt
+[exit 0]
+$ git commit -m topic commit
+[topic e248f07] topic commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 topic.txt
+[exit 0]
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+$ git add main2.txt
+[exit 0]
+$ git commit -m main advances
+[main 55c6542] main advances
+ 1 file changed, 1 insertion(+)
+ create mode 100644 main2.txt
+[exit 0]
+$ git switch topic
+Switched to branch 'topic'
+[exit 0]
+$ git rebase main
+Rebasing (1/1)
+
+                                                                                
+Successfully rebased and updated refs/heads/topic.
+[exit 0]
+$ git log --oneline --graph --all
+* c3847ab topic commit
+* 55c6542 main advances
+*   69838d2 merge feature into main
+|\  
+| * 6d01173 feature: add feature.txt
+* | 7decaa5 main: add main.txt
+|/  
+* bb1016a add typo line (amended)
+* 41e89b3 add line2
+* defcd4f initial commit
+[exit 0]
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+$ git merge topic
+Updating 55c6542..c3847ab
+Fast-forward
+ topic.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 topic.txt
+[exit 0]
+$ git branch -d topic
+Deleted branch topic (was c3847ab).
+[exit 0]
+=== Ch4 Git on the Server (local bare) / Ch5 Distributed / Ch6 GitHub(simulated) ===
+$ git clone --bare /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/server.git
+Cloning into bare repository '/home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/server.git'...
+done.
+[exit 0]
+$ git remote add origin /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/server.git
+[exit 0]
+$ git push -u origin main
+Everything up-to-date
+branch 'main' set up to track 'origin/main'.
+[exit 0]
+$ git push origin v1.0
+Everything up-to-date
+[exit 0]
+$ git clone /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/server.git /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/clone2
+Cloning into '/home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/clone2'...
+done.
+[exit 0]
+$ git -C /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/clone2 add contrib.txt
+[exit 0]
+$ git -C /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/clone2 commit -m contributor: add contrib.txt
+[main 870c661] contributor: add contrib.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 contrib.txt
+[exit 0]
+$ git -C /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/clone2 push origin main
+To /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/server.git
+   c3847ab..870c661  main -> main
+[exit 0]
+$ git fetch origin
+From /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/server
+   c3847ab..870c661  main       -> origin/main
+[exit 0]
+$ git log --oneline main..origin/main
+870c661 contributor: add contrib.txt
+[exit 0]
+$ git pull --ff-only
+Updating c3847ab..870c661
+Fast-forward
+ contrib.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 contrib.txt
+[exit 0]
+NOTE Ch6: GitHub account/fork/PR needs owner's GitHub account - simulated with local bare remote + clone2 contributor push/pull above.
+=== Ch7 Git Tools ===
+$ git log --oneline -3
+870c661 contributor: add contrib.txt
+c3847ab topic commit
+55c6542 main advances
+[exit 0]
+$ git show HEAD~1 --stat
+commit c3847ab38c631f7e0564feeec892229c57366dce
+Author: Youyou <youyou@example.local>
+Date:   Mon Dec 14 20:40:15 2026 +0000
+
+    topic commit
+
+ topic.txt | 1 +
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ git stash push -u -m wip stash
+Saved working directory and index state On main: wip stash
+[exit 0]
+$ git status --short
+[exit 0]
+$ git stash list
+stash@{0}: On main: wip stash
+[exit 0]
+$ git stash pop
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	scratch.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (4eb7d862dd448535bd0e360f60ecfa16a4113cae)
+[exit 0]
+$ git restore README.md
+[exit 0]
+$ git grep -n hello -- README.md
+README.md:1:hello pro git
+[exit 0]
+$ git blame README.md
+^defcd4f (Youyou 2026-12-14 20:40:14 +0000 1) hello pro git
+41e89b30 (Youyou 2026-12-14 20:40:15 +0000 2) line2
+bb1016a4 (Youyou 2026-12-14 20:40:15 +0000 3) typo
+[exit 0]
+$ git reflog -5
+870c661 HEAD@{0}: reset: moving to HEAD
+870c661 HEAD@{1}: pull --ff-only: Fast-forward
+c3847ab HEAD@{2}: merge topic: Fast-forward
+55c6542 HEAD@{3}: checkout: moving from topic to main
+c3847ab HEAD@{4}: rebase (finish): returning to refs/heads/topic
+[exit 0]
+$ git bisect start
+status: waiting for both good and bad commits
+[exit 0]
+$ git bisect bad HEAD
+status: waiting for good commit(s), bad commit known
+[exit 0]
+$ git bisect good v1.0
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[69838d21b929cf7f83b1cccb0b57f0bdb3b88b29] merge feature into main
+[exit 0]
+$ git bisect reset
+Previous HEAD position was 69838d2 merge feature into main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+[exit 0]
+$ git worktree add /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/worktree-wt -b wt-branch
+Preparing worktree (new branch 'wt-branch')
+HEAD is now at 870c661 contributor: add contrib.txt
+[exit 0]
+$ git worktree list
+/home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice     870c661 [main]
+/home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/worktree-wt  870c661 [wt-branch]
+[exit 0]
+$ git worktree remove /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/worktree-wt
+[exit 0]
+$ git branch -D wt-branch
+Deleted branch wt-branch (was 870c661).
+[exit 0]
+$ git -c protocol.file.allow=always submodule add /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/sub-src submod
+Cloning into '/home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice/submod'...
+done.
+[exit 0]
+$ git submodule status
+ 5323fbf1cba3ba85eb7a964592d7932395ec9039 submod (heads/main)
+[exit 0]
+$ git commit -m add submodule submod
+[main 0ac949b] add submodule submod
+ 2 files changed, 4 insertions(+)
+ create mode 100644 .gitmodules
+ create mode 160000 submod
+[exit 0]
+=== Ch8 Customizing Git ===
+$ git config core.editor true
+[exit 0]
+$ git add README.md
+hatch-git: moved /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice/.git/config to /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice/.git/config.untrusted.1797280820.4978 and kept only the keys git writes itself (1 other entries dropped)
+hatch-git: moved /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice/.git/hooks to /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/practice/.git/hooks.untrusted.1797280820.4978 (repo hooks never run here)
+[exit 0]
+$ git commit -m hook test commit
+[main 60305da] hook test commit
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ git add .gitattributes
+[exit 0]
+$ git commit -m add gitattributes
+[main dac055e] add gitattributes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 .gitattributes
+[exit 0]
+$ git check-attr text -- README.md
+README.md: text: set
+[exit 0]
+=== Ch9 Git and Other Systems ===
+NOTE: no SVN/other VCS installed; migration concept only - git fast-import format demo:
+$ git fast-export HEAD~1..HEAD
+blob
+mark :1
+data 10
+*.md text
+
+blob
+mark :2
+data 6
+*.log
+
+blob
+mark :3
+data 115
+[submodule "submod"]
+	path = submod
+	url = /home/hatch/workspace/cs-curriculum/00-missing-semester/pro-git/sub-src
+
+blob
+mark :4
+data 35
+hello pro git
+line2
+typo
+hook test
+
+blob
+mark :5
+data 12
+from clone2
+
+blob
+mark :6
+data 13
+feature work
+
+blob
+mark :7
+data 10
+main work
+
+blob
+mark :8
+data 6
+main2
+
+blob
+mark :9
+data 6
+topic
+
+commit refs/heads/main
+mark :10
+author Youyou <youyou@example.local> 1797280820 +0000
+committer Youyou <youyou@example.local> 1797280820 +0000
+data 18
+add gitattributes
+M 100644 :1 .gitattributes
+M 100644 :2 .gitignore
+M 100644 :3 .gitmodules
+M 100644 :4 README.md
+M 100644 :5 contrib.txt
+M 100644 :6 feature.txt
+M 100644 :7 main.txt
+M 100644 :8 main2.txt
+M 160000 5323fbf1cba3ba85eb7a964592d7932395ec9039 submod
+M 100644 :9 topic.txt
+
+[exit 0]
+=== Ch10 Git Internals ===
+plumbing demo
+blob hash: 15cd5694395763ecd5bb45bf139baee9c853516d
+$ git cat-file -p 15cd5694395763ecd5bb45bf139baee9c853516d
+hello object
+[exit 0]
+$ git cat-file -t HEAD
+commit
+[exit 0]
+$ git cat-file -p HEAD
+tree 04e5a8f2140490e8c3cf70d84f584f2fce9e2f9e
+parent 60305dac6a41d28c48ced3a700e1424b64f311d5
+author Youyou <youyou@example.local> 1797280820 +0000
+committer Youyou <youyou@example.local> 1797280820 +0000
+
+add gitattributes
+[exit 0]
+$ git ls-tree HEAD
+100644 blob 3dea21cfd0f6178a1f2855c85a6d64b96bf52741	.gitattributes
+100644 blob 397b4a7624e35fa60563a9c03b1213d93f7b6546	.gitignore
+100644 blob 2904d213d4a1334eb179d7ae6e1b5b37155eb7d1	.gitmodules
+100644 blob 0fd8ea8c157a448d1efcfe1bbf355ac68e22c04e	README.md
+100644 blob 3c8c2471b272bfc17b01d35f6b1f8b365eebb181	contrib.txt
+100644 blob bac0ee79a7406f740faf7597ca3b863ff847490c	feature.txt
+100644 blob 4a6c803cf1d2a2ffbc16398d7c25cd93eb6f1bfa	main.txt
+100644 blob 204118454f2cc15b4c4ef8317d7d93ea2e783d65	main2.txt
+160000 commit 5323fbf1cba3ba85eb7a964592d7932395ec9039	submod
+100644 blob 0f62d67e76ce1255a098942495a846df0f8a2c11	topic.txt
+[exit 0]
+$ git rev-parse HEAD
+dac055e70b88b26cf35794ebf20d36da9969dfaa
+[exit 0]
+$ git count-objects -v
+count: 48
+size: 192
+in-pack: 0
+packs: 0
+size-pack: 0
+prune-packable: 0
+garbage: 0
+size-garbage: 0
+[exit 0]
+$ git fsck --no-dangling
+[exit 0]
+$ git log --oneline --decorate --graph --all
+* dac055e (HEAD -> main) add gitattributes
+* 60305da hook test commit
+* 0ac949b add submodule submod
+* 870c661 (origin/main) contributor: add contrib.txt
+* c3847ab topic commit
+* 55c6542 main advances
+*   69838d2 merge feature into main
+|\  
+| * 6d01173 feature: add feature.txt
+* | 7decaa5 main: add main.txt
+|/  
+* bb1016a (tag: v1.0) add typo line (amended)
+* 41e89b3 add line2
+* defcd4f initial commit
+[exit 0]
+=== DONE ===
+
+=== 续读补实操 2026-12-15 (Ch2/4/5/6/7/9/10 未读部分) ===
+$ git log --pretty=format:%h %an %ad %s --date=short
+08bbaad Youyou 2026-12-14 second commit
+989971c Youyou 2026-12-14 initial commit[exit 0]
+$ git log -p -1 --stat
+commit 08bbaad167c041a3c52b845eb3dddb94ded4f7f4
+Author: Youyou <youyou@example.com>
+Date:   Mon Dec 14 20:42:23 2026 +0000
+
+    second commit
+---
+ a.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/a.txt b/a.txt
+index a29bdeb..c0d0fb4 100644
+--- a/a.txt
++++ b/a.txt
+@@ -1 +1,2 @@
+ line1
++line2
+[exit 0]
+$ git diff HEAD~1 HEAD
+diff --git a/a.txt b/a.txt
+index a29bdeb..c0d0fb4 100644
+--- a/a.txt
++++ b/a.txt
+@@ -1 +1,2 @@
+ line1
++line2
+[exit 0]
+$ git reset --soft HEAD~1
+[exit 0]
+$ git status --short
+A  b.txt
+[exit 0]
+$ git revert --no-commit HEAD
+[exit 0]
+$ git log --oneline
+7200420 revert temp
+a0f1afb temp commit again
+08bbaad second commit
+989971c initial commit
+[exit 0]
+$ git tag -l -n1
+light1          revert temp
+v2.0            version 2
+[exit 0]
+$ git show v2.0 --stat
+tag v2.0
+Tagger: Youyou <youyou@example.com>
+Date:   Mon Dec 14 20:42:23 2026 +0000
+
+version 2
+
+commit 72004202c757a3678b07eac3e9d12dc6c64c8ebb
+Author: Youyou <youyou@example.com>
+Date:   Mon Dec 14 20:42:23 2026 +0000
+
+    revert temp
+
+ b.txt | 1 -
+ 1 file changed, 1 deletion(-)
+[exit 0]
+$ git replace 08bbaad167c041a3c52b845eb3dddb94ded4f7f4 a0f1afbf6e443c8208649f6dae56b3271dd34351
+[exit 0]
+$ git replace -l
+08bbaad167c041a3c52b845eb3dddb94ded4f7f4
+[exit 0]
+Deleted replace ref '08bbaad167c041a3c52b845eb3dddb94ded4f7f4'
+Auto-merging a.txt
+CONFLICT (content): Merge conflict in a.txt
+Automatic merge failed; fix conflicts and then commit the result.
+--- conflict status:
+UU a.txt
+$ git rerere status
+[exit 0]
+$ ls .git/rr-cache
+ls: cannot access '.git/rr-cache': No such file or directory
+[exit 2]
+$ git log -S resolved --oneline
+[exit 0]
+$ git blame a.txt
+63327cd5 (Youyou 2026-12-14 20:42:23 +0000 1) resolved
+[exit 0]
+$ git bundle create /tmp/pg2/repo.bundle --all
+[exit 0]
+$ git bundle verify /tmp/pg2/repo.bundle
+/tmp/pg2/repo.bundle is okay
+The bundle contains these 5 refs:
+63327cd53e50d6524984109e1798d90424d32f63 refs/heads/main
+19af33ee819e680cf7d40462816592318c62f820 refs/heads/side
+72004202c757a3678b07eac3e9d12dc6c64c8ebb refs/tags/light1
+5e948b1ff36bee5580ce161076031adbedfab46e refs/tags/v2.0
+63327cd53e50d6524984109e1798d90424d32f63 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+[exit 0]
+$ git clone -q /tmp/pg2/repo.bundle /tmp/pg2/from-bundle
+[exit 0]
+63327cd merge side resolved
+2d9ce57 main change
+19af33e side change
+hatch-git: moved /tmp/pg2/repo/.git/config to /tmp/pg2/repo/.git/config.untrusted.1797280944.6647 and kept only the keys git writes itself (1 other entries dropped)
+$ git credential-store --file /tmp/pg2/creds get
+username=fakeuser
+password=fakepass
+[exit 0]
+$ git read-tree --prefix=subtree/ -u subproj/main
+[exit 0]
+$ ls subtree/
+s.txt
+[exit 0]
+$ git filter-branch --force --index-filter git rm --cached --ignore-unmatch secret.txt --prune-empty HEAD
+
+Rewrite 989971c6603c45b71ab9b21d57887cd364d40c0e (1/8) (0 seconds passed, remaining 0 predicted)    rm 'secret.txt'
+
+Rewrite 08bbaad167c041a3c52b845eb3dddb94ded4f7f4 (2/8) (0 seconds passed, remaining 0 predicted)    rm 'secret.txt'
+
+Rewrite a0f1afbf6e443c8208649f6dae56b3271dd34351 (3/8) (0 seconds passed, remaining 0 predicted)    rm 'secret.txt'
+
+Rewrite 72004202c757a3678b07eac3e9d12dc6c64c8ebb (4/8) (1 seconds passed, remaining 1 predicted)    rm 'secret.txt'
+
+Rewrite 2d9ce57eeaa7092c89c1c3049e2248893c426296 (4/8) (1 seconds passed, remaining 1 predicted)    rm 'secret.txt'
+
+Rewrite 19af33ee819e680cf7d40462816592318c62f820 (4/8) (1 seconds passed, remaining 1 predicted)    rm 'secret.txt'
+
+Rewrite 63327cd53e50d6524984109e1798d90424d32f63 (4/8) (1 seconds passed, remaining 1 predicted)    rm 'secret.txt'
+
+Rewrite da2d3faa6cd60381a1fb37f44b66fcf1e490130f (4/8) (1 seconds passed, remaining 1 predicted)    rm 'secret.txt'
+
+Ref 'refs/heads/main' was rewritten
+[exit 0]
+$ git log --all --oneline -- secret.txt
+989971c initial commit
+[exit 0]
+filter-repo check:
+git: 'filter-repo' is not a git command. See 'git --help'.
+git-filter-repo not installed (标注: 未装, 用 filter-branch 替代演示)
+$ git count-objects -v
+count: 29
+size: 116
+in-pack: 0
+packs: 0
+size-pack: 0
+prune-packable: 0
+garbage: 0
+size-garbage: 0
+[exit 0]
+$ git gc -q
+[exit 0]
+$ git count-objects -v
+count: 0
+size: 0
+in-pack: 29
+packs: 2
+size-pack: 5
+prune-packable: 0
+garbage: 0
+size-garbage: 0
+[exit 0]
+pack-4d25d82730efc8285a0332bbba77540be3e4ff5d.idx
+pack-4d25d82730efc8285a0332bbba77540be3e4ff5d.mtimes
+pack-4d25d82730efc8285a0332bbba77540be3e4ff5d.pack
+pack-4d25d82730efc8285a0332bbba77540be3e4ff5d.rev
+pack-901724fdfecfcac0264ba83c61859d4d215f48be.idx
+pack-901724fdfecfcac0264ba83c61859d4d215f48be.pack
+pack-901724fdfecfcac0264ba83c61859d4d215f48be.rev
+$ git verify-pack -v .git/objects/pack/pack-4d25d82730efc8285a0332bbba77540be3e4ff5d.idx
+58487cfd955bc7f0a5e8759b9820b1144c8e8cfa blob   44 38 12
+ce8fbd02d82fd4016d9b0c85ee7f46f46eeeb522 tree   71 76 50
+non delta: 2 objects
+.git/objects/pack/pack-4d25d82730efc8285a0332bbba77540be3e4ff5d.pack: ok
+[exit 0]
+$ git show-ref
+da2d3faa6cd60381a1fb37f44b66fcf1e490130f refs/heads/main
+19af33ee819e680cf7d40462816592318c62f820 refs/heads/side
+b7790988c44581bc6e533433ba6570de5564cef0 refs/remotes/subproj/main
+72004202c757a3678b07eac3e9d12dc6c64c8ebb refs/tags/light1
+5e948b1ff36bee5580ce161076031adbedfab46e refs/tags/v2.0
+[exit 0]
+$ git symbolic-ref HEAD
+refs/heads/main
+[exit 0]
+$ git update-ref refs/heads/copy-of-main HEAD
+[exit 0]
+$ git for-each-ref --format=%(refname) %(objectname:short)
+refs/heads/copy-of-main da2d3fa
+refs/heads/main da2d3fa
+refs/heads/side 19af33e
+refs/remotes/subproj/main b779098
+refs/tags/light1 7200420
+refs/tags/v2.0 5e948b1
+[exit 0]
+$ git ls-remote /tmp/pg2/repo
+da2d3faa6cd60381a1fb37f44b66fcf1e490130f	HEAD
+da2d3faa6cd60381a1fb37f44b66fcf1e490130f	refs/heads/main
+19af33ee819e680cf7d40462816592318c62f820	refs/heads/side
+b7790988c44581bc6e533433ba6570de5564cef0	refs/remotes/subproj/main
+72004202c757a3678b07eac3e9d12dc6c64c8ebb	refs/tags/light1
+5e948b1ff36bee5580ce161076031adbedfab46e	refs/tags/v2.0
+72004202c757a3678b07eac3e9d12dc6c64c8ebb	refs/tags/v2.0^{}
+[exit 0]
+(注: origin 远程不存在的 fetch 已剔除, 改用 subproj 远程重跑, 见日志末尾)
+upload-pack protocol v2 ls-refs:
+010bda2d3faa6cd60381a1fb37f44b66fcf1e490130f HEAD multi_ack thin-pack side-band side-band-64k ofs-delta shallow deepen-since deepen-not deepen-relative no-progress include-tag multi_ack_detailed no-done symref=HEAD:refs/heads/main object-format=sha1 agent=git/2.43.0
+003dda2d3faa6cd60381a1fb37f44b66fcf1e490130f refs/heads/main
+003d19af33ee819e680cf7d40462816592318c62f820 refs/heads/side
+0047b779098
+$ git fsck --full
+dangling tree ce8fbd02d82fd4016d9b0c85ee7f46f46eeeb522
+[exit 0]
+$ git reflog expire --expire=now --dry-run --all
+[exit 0]
+$ git log -1 --format=%an <%ae> %s
+EnvTest <env@example.com> env var author test
+[exit 0]
+$ git var GIT_AUTHOR_IDENT
+Youyou <youyou@example.com> 1797280947 +0000
+[exit 0]
+git daemon available:
+no man/help
+标注: SSH服务器/GitLab/GitWeb/SmartHTTP 需真实服务器与账号, 本地只读原文未实操部署
+标注: Ch9 SVN/Hg/P4 客户端与迁移需对应VCS环境, 本机未装, 未实操; fast-export 已在上一轮演示
+=== 续读补实操结束 ===
+$ git fetch --dry-run subproj +refs/heads/*:refs/remotes/subproj/*
+[exit 0]

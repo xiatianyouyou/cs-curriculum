@@ -1,0 +1,11 @@
+# ~/.ssh/config example — Lecture 5 Remote Machines ex2 (2026-12-16)
+# Copy to ~/.ssh/config and fill in real values. Do NOT publish real
+# hostnames/ports publicly (lecture warning). No private keys in dotfiles.
+Host vm
+    User username_goes_here
+    HostName ip_goes_here
+    IdentityFile ~/.ssh/id_ed25519
+    LocalForward 9999 localhost:8888
+
+Host *.mit.edu
+    User foobaz

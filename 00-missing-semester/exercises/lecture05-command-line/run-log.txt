@@ -1,0 +1,150 @@
+=== Lecture 5: Command-line Environment ===
+-- Signals (sigint.py) --
+sigint.py after 2xSIGINT + SIGQUIT: exit=-3
+0
+1
+2
+3
+I got a SIGINT, but I am not stopping
+
+4
+5
+6
+I got a SIGINT, but I am not stopping
+
+7
+8
+9
+sigint.py after SIGTERM: exit=0, graceful=True
+$ kill -l | head -2
+ 1) SIGHUP	 2) SIGINT	 3) SIGQUIT	 4) SIGILL	 5) SIGTRAP
+ 6) SIGABRT	 7) SIGBUS	 8) SIGFPE	 9) SIGKILL	10) SIGUSR1
+-- Job control ex1: background, STOP/bg, pgrep -af, pkill (no pid typed) --
+$ bash /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture05-command-line/job_control.sh
+[1]+  Stopped                 sleep 10000
+[1]+ sleep 10000 &
+[1]+  Running                 sleep 10000 &
+pgrep finds:
+6063 sleep 10000
+KILLED-BY-PKILL
+[1]+  Terminated              sleep 10000
+$ 
+cd /tmp
+nohup sleep 10001 >/dev/null 2>&1 &
+pid=$!; sleep 0.2; kill -HUP $pid; sleep 0.2
+if kill -0 $pid 2>/dev/null; then echo SURVIVED-HUP; kill $pid; else echo DIED; fi
+
+SURVIVED-HUP
+-- Job control ex2: wait + pidwait --
+$ sleep 2 & wait $!; echo waited-for-child
+waited-for-child
+$ source /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/lecture05-command-line/pidwait.sh; pidwait 6075; echo pidwait-returned
+pidwait-returned
+pidwait on non-child pid 6075: blocked 2.9s
+-- tmux --
+$ tmux -V
+tmux 3.4
+$ tmux -L cslec5 kill-server 2>/dev/null; tmux -L cslec5 -f /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/tmux.conf new-session -d -s study -n main
+$ tmux -L cslec5 new-window -t study -n logs; tmux -L cslec5 split-window -h -t study:main; tmux -L cslec5 send-keys -t study:main.1 'echo pane-one' Enter; sleep 0.5; tmux -L cslec5 list-sessions; tmux -L cslec5 list-windows -t study; tmux -L cslec5 list-panes -t study:main
+study: 2 windows (created Wed Dec 16 02:17:10 2026)
+1: main- (2 panes) [80x24] [layout 0206,80x24,0,0{40x24,0,0,0,39x24,41,0,2}] @0
+2: logs* (1 panes) [80x24] [layout b25e,80x24,0,0,1] @1 (active)
+1: [40x24] [history 0/10000, 2859 bytes] %0
+2: [39x24] [history 0/10000, 1638 bytes] %2 (active)
+$ tmux -L cslec5 capture-pane -p -t study:main.1 | head -3
+root@htch-runtime:~# echo pane-one
+pane-one
+root@htch-runtime:~#
+$ tmux -L cslec5 show-options -g mouse; tmux -L cslec5 show-options -g history-limit; tmux -L cslec5 list-keys | grep -E 'bind-key.*[|] ' | head -2
+mouse on
+history-limit 10000
+bind-key    -T prefix       |                      split-window -h -c "#{pane_current_path}"
+$ tmux -L cslec5 kill-session -t study; tmux -L cslec5 kill-server 2>/dev/null; echo tmux-cleaned
+tmux-cleaned
+detach/reattach: session created detached (-d) and inspected from outside = same mechanism as <C-b> d + tmux a; keybindings from lecture (C-b c/p/n/,/w, " % splits, z zoom, [ scrollback) noted in ANSWERS.md
+-- Aliases --
+$ bash --rcfile /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/bashrc -i -c 'alias dc; alias ll; dc /tmp; pwd' 2>/dev/null
+alias dc='cd'
+alias ll='ls -lh'
+/tmp
+history ex2: this VM has no ~/.bash_history (commands arrive via tool, no interactive shell history) — pipeline demonstrated on a synthetic history file instead, not presented as my real top-10:
+$ printf '1  git status\n2  ls -lh\n3  git status\n4  cd ..\n5  git commit\n6  ls -lh\n7  git status\n' > /tmp/fake_history
+awk '{$1="";print substr($0,2)}' /tmp/fake_history | sort | uniq -c | sort -n | tail -n 10
+      1 cd ..
+      1 git commit
+      2 ls -lh
+      3 git status
+-- Dotfiles: install into fresh fake HOME (new-VM stand-in) --
+$ sh /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/install.sh /tmp/fakehome-lecture05; ls -la /tmp/fakehome-lecture05
+backed up existing /tmp/fakehome-lecture05/.bashrc
+linked /tmp/fakehome-lecture05/.bashrc -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/bashrc
+linked /tmp/fakehome-lecture05/.gitconfig -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/gitconfig
+linked /tmp/fakehome-lecture05/.gitignore_global -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/gitignore_global
+linked /tmp/fakehome-lecture05/.inputrc -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/inputrc
+linked /tmp/fakehome-lecture05/.tmux.conf -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/tmux.conf
+done. (ssh_config.example: copy to ~/.ssh/config and edit by hand)
+total 4
+drwxrwx---  2 root root 160 Dec 16 02:17 .
+drwxrwxrwt 16 root root 360 Dec 16 02:17 ..
+lrwxrwxrwx  1 root root  81 Dec 16 02:17 .bashrc -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/bashrc
+-rw-rw----  1 root root  44 Dec 16 02:17 .bashrc.bak.20261216021710
+lrwxrwxrwx  1 root root  84 Dec 16 02:17 .gitconfig -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/gitconfig
+lrwxrwxrwx  1 root root  91 Dec 16 02:17 .gitignore_global -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/gitignore_global
+lrwxrwxrwx  1 root root  82 Dec 16 02:17 .inputrc -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/inputrc
+lrwxrwxrwx  1 root root  84 Dec 16 02:17 .tmux.conf -> /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/tmux.conf
+$ HOME=/tmp/fakehome-lecture05 bash -i -c 'alias dc; echo PS1=$PS1' 2>/dev/null
+alias dc='cd'
+PS1=\u@\h:\w\$
+$ GIT_CONFIG_GLOBAL=/tmp/fakehome-lecture05/.gitconfig git config --get alias.graph; GIT_CONFIG_GLOBAL=/tmp/fakehome-lecture05/.gitconfig git config --get core.excludesfile
+log --all --graph --decorate --oneline
+~/.gitignore_global
+$ tmux -L cslec5b -f /tmp/fakehome-lecture05/.tmux.conf new-session -d -s t && tmux -L cslec5b show-options -g mouse && tmux -L cslec5b kill-server
+mouse on
+$ sh /home/hatch/workspace/cs-curriculum/00-missing-semester/exercises/dotfiles/install.sh /tmp/fakehome-lecture05 | tail -1
+done. (ssh_config.example: copy to ~/.ssh/config and edit by hand)
+dotfiles ex5 (migrate configs): bash/git/inputrc/tmux migrated; vimrc already tracked at lecture03-editors/vimrc.mine (= ~/.vimrc). ex6 publish on GitHub: BLOCKED, needs user's GitHub account.
+-- Remote machines / SSH --
+$ ls -la ~/.ssh/ | grep -v '^total'; ssh-keygen -lf ~/.ssh/id_ed25519.pub
+drwx------ 1 root nogroup  48 Dec  2 20:33 .
+drwxrws--- 1 root nogroup 630 Dec 16 02:15 ..
+-rw------- 1 root root    387 Dec  2 20:33 id_ed25519
+-rw-r--r-- 1 root root     87 Dec  2 20:33 id_ed25519.pub
+256 SHA256:LDFNRzLdwzGdkUvaEZ7dzuw34IdI6EkkGvtvfDt2hgI hatch (ED25519)
+existing key pair present (only .pub inspected). Throwaway key + agent:
+$ 
+rm -rf /tmp/ssh-test && mkdir -p /tmp/ssh-test/.ssh && chmod 700 /tmp/ssh-test/.ssh
+ssh-keygen -q -a 100 -t ed25519 -f /tmp/ssh-test/.ssh/id_ed25519 -N '' -C lecture05-test
+ssh-keygen -lf /tmp/ssh-test/.ssh/id_ed25519.pub
+eval $(ssh-agent -s) >/dev/null && ssh-add -q /tmp/ssh-test/.ssh/id_ed25519 && ssh-add -l && ssh-agent -k >/dev/null
+
+256 SHA256:5sAMhRT6r+GQY2uDJYngUu/lhE0tTpzWXulfexFjy1g lecture05-test (ED25519)
+256 SHA256:5sAMhRT6r+GQY2uDJYngUu/lhE0tTpzWXulfexFjy1g lecture05-test (ED25519)
+(throwaway key has no passphrase for the test; real keys should have one + ssh-agent, per lecture)
+$ ssh -G -F /tmp/ssh-test/config vm | grep -E '^(hostname|user|port|localforward|identityfile) '
+user student
+hostname 192.0.2.10
+port 2222
+localforward 9999 [localhost]:8888
+identityfile ~/.ssh/id_ed25519
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+ssh -N -f (challenge ex7): -N = no remote command, -f = background after auth; background port-forward = ssh -N -f -L 9999:localhost:8888 vm. Not run live: no server to forward to.
+$ 
+rm -rf /tmp/rsync-src /tmp/rsync-dst && mkdir -p /tmp/rsync-src/sub
+echo hello > /tmp/rsync-src/a.txt; echo world > /tmp/rsync-src/sub/b.txt
+rsync -av /tmp/rsync-src/ /tmp/rsync-dst/
+echo '--- second run (incremental) ---'
+rsync -av /tmp/rsync-src/ /tmp/rsync-dst/ | grep -cE '^(a|sub)/' || echo '0 files transferred'
+
+sending incremental file list
+created directory /tmp/rsync-dst
+./
+a.txt
+sub/
+sub/b.txt
+
+sent 232 bytes  received 106 bytes  676.00 bytes/sec
+total size is 12  speedup is 0.04
+--- second run (incremental) ---
+0
+0 files transferred
+BLOCKED (honest): Remote ex3-6 need a VM/sshd — this machine has no sshd (command -v sshd empty, apt has no openssh-server candidate) and no second VM. ssh-copy-id / python -m http.server 8888 via localhost:9999 / sshd_config hardening / mosh (not installed) not faked; client-side key, agent, config, rsync done for real above.

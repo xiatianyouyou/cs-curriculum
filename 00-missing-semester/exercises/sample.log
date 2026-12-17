@@ -1,0 +1,7 @@
+2026-12-14 04:00:10 INFO backup started
+2026-12-14 04:00:11 DEBUG scanning notes
+2026-12-14 04:00:12 WARN java not found, skipped
+2026-12-14 04:00:13 ERROR go not found
+2026-12-14 04:00:14 INFO hello.py ok
+2026-12-14 04:00:15 ERROR latex not found
+2026-12-14 04:00:16 INFO backup finished

@@ -1,0 +1,13 @@
+daemon unit systemd-analyze verify rc=0 motd-news.timer: Timer unit lacks value setting. Refusing.
+apt-daily.timer: Timer unit lacks value setting. Refusing.
+ap
+daemon heartbeatd: 4 heartbeats in ~3s, SIGTERM -> clean exit 0 (what systemd Restart=on-failure would supervise)
+cron alternative for periodic jobs: '17 3 * * *  /home/hatch/workspace/cs-curriculum/backup.sh' (daily 03:17; crontab binary absent in this VM, line parsed only)
+backups: rsync --link-dest snap1/snap2 — unchanged 200KB file hardlinked (dedup), changed file versioned (v1 kept), delete-and-restore drill byte-identical. Sync != backup: snapshots keep history a mirror would propagate away
+API api.weather.gov: MIT coords -> Cambridge, grid BOX 70,101; jq extracted forecast URL; first period Tonight: 32°F, Rain And Snow then Partly Cloudy
+CLI patterns: --version/--help, '-' = stdin, '--' ends flag parsing (cat/rm a file literally named -r), rsync -n dry-run changed nothing
+Markdown: module notes.md has 21 headings, code spans/emphasis throughout — the same format as the lecture notes themselves (no pandoc/markdown renderer in this VM to render it)
+FUSE: /dev/fuse exists=False, fusermount=None — cannot mount sshfs/gocryptfs here; concept noted in ANSWERS.md
+Docker=None, xmodmap=None, crontab=None — absent; keyboard remap / window manager / Hammerspoon / live USB need a GUI machine, config snippets in ANSWERS.md, nothing applied
+
+ALL LECTURE 10 ASSERTIONS PASSED

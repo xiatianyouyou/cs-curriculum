@@ -1,0 +1,9 @@
+# ~/.gitignore_global — OS/editor temp files (Lecture 6 ex6)
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+__pycache__/

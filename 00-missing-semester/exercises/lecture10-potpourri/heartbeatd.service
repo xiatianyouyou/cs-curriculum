@@ -1,0 +1,16 @@
+# Lecture 10 daemon unit (user service). Install with:
+#   cp heartbeatd.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now heartbeatd
+# Validated in run_lecture10.py with systemd-analyze verify.
+# Not installed in this VM: no systemd user session to enable it in.
+[Unit]
+Description=Lecture 10 heartbeat daemon
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/workspace/cs-curriculum/00-missing-semester/exercises/lecture10-potpourri/heartbeatd.py %t/heartbeatd.log
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
