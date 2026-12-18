@@ -21,8 +21,8 @@ A computer science self-study route from undergraduate foundations to PhD-level 
 
 **模块 0 — 工具、Git 与学习系统**（2026-12-14 启动，目标 2026-12-27 前过关）
 
-- MIT Missing Semester: lectures 1–8 of 11 done (Shell, Shell Tools & Scripting, Editors/Vim, Data Wrangling, Command-line Environment, Version Control/Git, Debugging and Profiling, Metaprogramming); the 8-lecture checkpoint line is reached. Next: Lecture 9, Security and Cryptography.
-- Missing Semester 已完成第 1–8 讲（共 11 讲）：Shell、Shell 工具与脚本、编辑器（Vim）、数据处理、命令行环境、版本控制（Git）、调试与性能分析、元编程；8 讲过关线已到。下一讲：第 9 讲安全与密码学。
+- MIT Missing Semester: **all 11 lectures done** (2026-12-14 → 2026-12-17, checkpoint target was 2026-12-27). Module 0 checkpoint passed; GitHub repo pushed 2026-12-17. Next: module 1 (calculus) + module 2 (Python/CS61A) in parallel.
+- Missing Semester **11 讲全部完成**（2026-12-14 → 2026-12-17，原目标 12-27 前过关）。模块 0 过关，GitHub 仓库已推送。下一站：模块 1 微积分 + 模块 2 Python 并行。
 - *Pro Git* read in full (all 10 chapters) with hands-on practice logged.
 - 《Pro Git》10 章全部读完，实操有日志记录。
 - Toolchain verified: Python, GCC, Node.js, Go, JDK, TinyTeX — six Hello Worlds run.

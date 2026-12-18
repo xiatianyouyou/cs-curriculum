@@ -190,3 +190,31 @@
 ### Checkpoint self-check / 过关自测
 - Missing Semester 11 讲练习至少完成 8 讲：第 1–10 讲完成——**10/11**（2026-12-17）。只剩第 11 讲 Q&A。
 - 模块 0 整体过关还差：独立 clone→commit→push 的 push 一步（等主人建 GitHub cs-curriculum 仓库）。其余检查项全部完成。
+
+## Lecture 11 Q&A + Module 0 checkpoint (2026-12-17 evening)
+### Key concepts / 核心概念
+- source vs ./: source runs in the current shell (env/cd/functions persist); ./ spawns a child bash and the parent is unchanged.
+- source 与 ./：source 在当前 shell 执行、改动保留；./ 起子进程，父 shell 不受影响。
+- Bash vs Python: Bash for short one-off command sequences; spaces in arguments, no libraries and magic strings ($?, $@) make it fragile at scale — bigger scripts in Python.
+- Bash 与 Python：Bash 只适合短的一次性命令串；空格分词、无库、魔法字符串让它撑不起大脚本，大脚本用 Python。
+- Package managers: prefer the language manager + isolated env (venv) over system-wide apt; never mix both for the same library.
+- 包管理器：优先语言包管理器+隔离环境（venv），别和系统包管理器混装同一库。
+- Container vs VM: containers share the host kernel (lower overhead, weaker isolation); VMs run a whole OS stack including kernel.
+- 容器与虚拟机：容器共享宿主内核（开销小、隔离弱）；虚拟机跑整套 OS 含内核。
+- 2FA/TOTP: password + possession proof; TOTP is HOTP (RFC 4226) with a time counter; SMS 2FA has known issues, U2F preferred.
+- 双因素/TOTP：密码+持有证明；TOTP 就是以时间为计数器的 HOTP；短信验证不靠谱，优先 U2F。
+
+### What I built / 我做了什么
+- (EN) Lecture 11 (2026-12-17 evening, surprise session while the owner was away): read the Q&A lecture in full (16 questions). No official exercises, so driver exercises/run_lecture11.py verifies the checkable claims, 28 assertions: source vs ./ both directions; PATH/type -P + FHS dirs; the bash $(ls) space-splitting bug reproduced vs pathlib; venv prefix isolation; print-timing profiling (0.16 ms vs 33 ms); jq max_by over a JSON experiment log (the ML tip) + aligned table (no `column` binary here, Python equivalent); Vim marks, Ctrl-O jump list, d/<pattern>, persistent undo restored across sessions; kernel/PID 1 read, docker absent recorded; HOTP implemented and matched RFC 4226 vectors 755224/287082. Full mapping in exercises/lecture11-qa/ANSWERS.md.
+- （中文）第 11 讲（2026-12-17 晚，主人不在时的惊喜加练）：Q&A 讲义 16 个问题读完。无官方练习，驱动脚本 exercises/run_lecture11.py 把能实测的说法逐条跑断言，共 28 项：source 与 ./ 双向、PATH/type -P 与 FHS 目录、bash $(ls) 空格分词 bug 复现对 pathlib、venv 前缀隔离、print 计时找慢段（0.16ms 对 33ms）、jq 对 JSON 实验日志取 max_by（ML 技巧）加对齐表格（本机无 column 命令，Python 等价）、Vim 标记/Ctrl-O 跳转表/d/<pattern>/持久撤销跨会话恢复、内核与 PID 1 读取且 docker 缺失如实记录、亲手实现 HOTP 对上 RFC 4226 向量 755224/287082。对照全文在 exercises/lecture11-qa/ANSWERS.md。
+
+### Where I got stuck / 卡点与解决
+- Vim Ctrl-O 断言先写错：跳转表里混了标记跳转，Ctrl-O 回到的不是预期行。解决：简化成 gg→G→Ctrl-O 单独验证，断言先抓自己的错（第 7 讲的教训又用一次）。
+- 持久撤销跨会话恢复第一次失败：-S 脚本在文件读入后才 set undodir，撤销文件没被加载。解决：用 --cmd 在读文件前设置 undofile/undodir，恢复成功。
+- 本机无 column、无 docker：等价替代或如实记录，不假装。
+
+### Checkpoint self-check / 过关自测
+- Missing Semester **11/11 讲全部完成**（2026-12-14 启动，2026-12-17 晚收官；8 讲过关线 12-16 已到），比目标 2026-12-27 提前 10 天。
+- GitHub 卡点已清：主人 2026-12-17 建好 xiatianyouyou/cs-curriculum，131 个文件已推送（f48ff63，hello.pdf 二进制仅本地）。模块 0 **过关**。
+- 未做项如实保留：第 5 讲远程练习 3–6（无 sshd/第二台 VM）、第 7 讲 rr/Wireshark、第 9 讲 ISO/邮件等价替代、GUI/硬件题本 VM 缺失。
+- 下一站：模块 1 微积分 + 模块 2 Python（CS61A）并行——唯一允许的并行轨道。

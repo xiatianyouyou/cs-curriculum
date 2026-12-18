@@ -1,0 +1,29 @@
+PASS source persists env+cd+function sourced
+PASS ./script.sh leaves parent untouched mark=unset
+PASS type -P resolves via PATH ['/usr/bin/python3', '/usr/bin/git']
+PASS FHS dir exists /bin
+PASS FHS dir exists /etc
+PASS FHS dir exists /home
+PASS FHS dir exists /lib
+PASS FHS dir exists /opt
+PASS FHS dir exists /tmp
+PASS FHS dir exists /usr/bin
+PASS FHS dir exists /var
+PASS PATH entries are dirs
+PASS bash $(ls) splits on spaces (the Q&A bug) [a]
+PASS python pathlib keeps 'a b.txt' whole ['a b.txt', 'setup.sh']
+PASS venv created
+PASS venv prefix is isolated /tmp/tmp3tcdkrt7/venv
+PASS print-timing finds slow segment small=0.17ms big=32.61ms
+PASS jq aggregates ML experiment log (Q&A ML tip) best run 1 lr=0.01 acc=0.87
+PASS column-aligned table
+PASS vim mark 'a returns to line 1 mark-line=1
+PASS vim Ctrl-O goes back in jump list mark-line=1
+PASS vim d/<pattern> deletes to match mark-line=1
+PASS vim persistent undo file written [PosixPath('/tmp/tmp3tcdkrt7/undo/%tmp%tmp3tcdkrt7%vim.txt')]
+PASS persistent undo restores across sessions after-undo=alpha
+PASS kernel + pid1 readable (container shares host kernel) 7.0.0-57-generic / systemd /
+PASS docker absent in this VM (recorded, not faked)
+PASS HOTP counter 0 = 755224 (RFC 4226)
+PASS HOTP counter 1 = 287082 (RFC 4226)
+28 checks passed
