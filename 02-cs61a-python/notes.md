@@ -20,3 +20,28 @@
 - [x] Trace name binding and rebinding / 能追踪绑定与重绑定
 - [x] Define and compose pure functions; distinguish return vs print / 能定义并组合纯函数，分清 return 与 print
 - [ ] Rest of CS61A (higher-order functions, recursion, data abstraction, OOP, interpreters, projects) — next: 1.4 designing functions + 1.5 control. 其余 CS61A 未学；下一步 1.4 函数设计 + 1.5 控制。
+
+## Day 2 (2026-12-18 evening) — Composing Programs 1.4–1.5 designing functions & control / 函数设计与控制
+- Design: one job per function, general names, docstring + doctest-style checks. 函数设计：一函数一职责、名字通用、写清规格。
+- Control: if/elif/else, while, for; conditional expressions; short-circuit and/or return operand values, not just booleans. 控制流与短路求值返回操作数值本身。
+- `day02/control.py`: absolute/fib/is_prime/sum_primes + short-circuit checks, all pass. Next: 1.6 higher-order functions.
+
+## Day 3 (2026-12-19) — Composing Programs 1.6 higher-order functions / 高阶函数
+- Functions as arguments (summation abstraction) and return values (make_adder/compose1/curry2, lexical scope); improve(update, close) powers Newton sqrt and cube_root; lambda + trace decorator. `day03/higher_order.py` **14/14 pass**. Next was 1.7 recursion.
+- 函数作参数与返回值、词法作用域、通用迭代改进；14/14 全过。
+
+## Day 4 (2026-12-20) — Composing Programs 1.7 recursive functions / 递归函数
+### Key concepts / 核心概念
+- **Base case + recursive step / 基例与递归步**: trust the recursive call on a simpler input (leap of faith). 相信更小输入的递归调用。
+- **Tree recursion / 树递归** repeats subproblems: naive fib(15) = 1973 calls; memoization/iteration fixes it. 朴素 fib 重复计算，记忆化/迭代解决。
+- **Mutual recursion / 互递归**: Luhn check splits plain/doubled digit sums into two functions calling each other. Luhn 校验用互递归拆分。
+### What I built / 我做了什么
+- `day04/recursion.py`: sum_digits, fact/fact_iter, fib naive vs memo vs iter (fib(50) via memo), Luhn validation (79927398713 valid), count_partitions(6,4)=9, cascade — **15/15 checks pass**.
+- 递归全套练习 15/15 全过。
+### Where I got stuck / 卡点
+- Nothing blocked; the fib call count (1973 for n=15) is the concrete warning that correct recursion can still be exponentially wasteful. 递归写对不等于跑得动。
+- No paywall; Composing Programs is free. 未遇付费墙。
+### Checkpoint self-check / 过关自测
+- [x] Write base+step recursion; explain tree vs linear / 能写基例+递归步，分清树/线性递归
+- [x] Mutual recursion (Luhn) and count_partitions / 互递归与划分计数
+- [ ] Rest of CS61A (next: 2.1–2.2 data abstraction / sequences) — module checkpoint still far. 下一步数据抽象；离模块过关还远。
