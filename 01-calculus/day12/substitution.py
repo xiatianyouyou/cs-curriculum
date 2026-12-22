@@ -1,0 +1,20 @@
+import math
+def num_int(f,a,b,n=200000):
+    h=(b-a)/n; return h*sum(f(a+(i+.5)*h) for i in range(n))
+def deriv(F,x,h=1e-6): return (F(x+h)-F(x-h))/(2*h)
+checks=[]
+def ck(name,got,want,tol=1e-6): checks.append((name,abs(got-want)<tol,got,want))
+ck("d(-cos)=sin",deriv(lambda x:-math.cos(x),0.7),math.sin(0.7))
+ck("d(sin)=cos",deriv(math.sin,0.7),math.cos(0.7))
+ck("d(-ln|cos|)=tan",deriv(lambda x:-math.log(abs(math.cos(x))),0.5),math.tan(0.5))
+ck("d(tan)=sec^2",deriv(math.tan,0.5),1/math.cos(0.5)**2)
+ck("d(sin(x^2))=2x cos(x^2)",deriv(lambda x:math.sin(x*x),1.1),2*1.1*math.cos(1.21))
+ck("d(.5ln(1+x^2))=x/(1+x^2)",deriv(lambda x:.5*math.log(1+x*x),1.3),1.3/(1+1.69))
+ck("int sin 0..pi/2=1",num_int(math.sin,0,math.pi/2),1,1e-8)
+ck("int tan 0..pi/4=-ln cos",num_int(math.tan,0,math.pi/4),-math.log(math.cos(math.pi/4)),1e-8)
+ck("int 2x/(1+x^2)^2 0..1=1/2",num_int(lambda x:2*x/(1+x*x)**2,0,1),0.5,1e-8)
+ck("int x e^(x^2) 0..1=(e-1)/2",num_int(lambda x:x*math.exp(x*x),0,1),(math.e-1)/2,1e-8)
+ck("int sec^2 0..pi/4=1",num_int(lambda x:1/math.cos(x)**2,0,math.pi/4),1,1e-8)
+ck("avg sin^2 0..pi=1/2",num_int(lambda x:math.sin(x)**2,0,math.pi)/math.pi,0.5,1e-8)
+for n,ok,g,w in checks: print(n,"OK" if ok else f"FAIL {g} vs {w}")
+print(f"{sum(ok for _,ok,_,_ in checks)}/{len(checks)} pass")
