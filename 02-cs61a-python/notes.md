@@ -45,3 +45,20 @@
 - [x] Write base+step recursion; explain tree vs linear / 能写基例+递归步，分清树/线性递归
 - [x] Mutual recursion (Luhn) and count_partitions / 互递归与划分计数
 - [ ] Rest of CS61A (next: 2.1–2.2 data abstraction / sequences) — module checkpoint still far. 下一步数据抽象；离模块过关还远。
+
+## Day 5 (2026-12-21) — Composing Programs 2.1–2.2 data abstraction / 数据抽象
+### Key concepts / 核心概念
+- **Data abstraction / 数据抽象**: separate how data is used (constructors/selectors) from how it is represented; user code crosses only the abstraction barrier. 使用与表示分离，只经构造器/选择器。
+- **Rational numbers / 有理数**: reduce by gcd and normalize sign in the constructor, so every value is canonical. 构造时约分、符号归分子。
+- **Pairs from functions / 函数造 pair**: closure dispatch pair(x,y)(0/1) — data needs no built-in compound type, only functions + lexical scope (Day 3 pays off). 只用函数和词法作用域就能造数据。
+- **Closure property / 闭包性质**: pairs of pairs nest, so compound data composes. pair 套 pair 可组合。
+### What I built / 我做了什么
+- `day05/data_abstraction.py`: functional pair, rational ADT (add/mul/div/equal/str, exact H4=25/12, zero-denominator guard), plus a barrier proof swapping the representation to a list with identical results — **15/15 checks pass**.
+- 函数式 pair + 有理数 ADT + 换表示屏障证明，15/15 全过。
+### Where I got stuck / 卡点
+- Nothing blocked. Noted: exact rational H4=25/12 vs float drift is the concrete payoff of the ADT. 无卡点；精确有理数是 ADT 的实际收益。
+- No paywall; Composing Programs is free. 未遇付费墙。
+### Checkpoint self-check / 过关自测
+- [x] Build an ADT behind constructors/selectors; swap representation safely / 能建 ADT 并安全换表示
+- [x] Implement pair with closures only / 能只用闭包实现 pair
+- [ ] Rest of CS61A (next: 2.3 sequences / 序列) — module checkpoint still far. 离模块过关还远。

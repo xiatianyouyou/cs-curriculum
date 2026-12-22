@@ -75,3 +75,20 @@
 - [x] Apply chain rule nested with product/quotient / 链式与乘积/商法则嵌套使用
 - [x] Implicit differentiation + tangent lines / 隐函数求导与切线
 - [ ] Rest of 18.01 (next: Lecture 5 exponentials/logarithms) + 18.02 — module checkpoint still far. 下一步第5讲指数与对数；离模块过关还远。
+
+## Day 5 (2026-12-21) — Exponentials & logarithms / 指数与对数
+### Key concepts / 核心概念
+- **M(a) mystery number / 神秘数**: (a^x)' = a^x·M(a), M(a) = slope at 0; e is defined by M(e)=1, so (e^x)'=e^x. e 由 M(e)=1 定义，e^x 导数是自己。
+- **M(a)=ln a** via a^x=e^{x ln a} + chain rule; (2^x)'=(ln2)2^x. 用换底加链式法则证明。
+- **(ln x)'=1/x** by implicit differentiation of x=e^y; (ln u)'=u'/u. 隐函数求导得 ln 导数。
+- **Logarithmic differentiation / 对数求导法**: x^x derivative x^x(ln x+1), min e^{-1/e} at x=1/e.
+- Numbering correction: this is Lecture 6 in MIT Fall 2006 (Lecture 5 = implicit/inverse, done Day 4); my earlier "Lecture 5" label was off by one, content order correct. 编号纠正：实为第6讲，顺序无误。
+### What I built / 我做了什么
+- `day05/problems.md` 6 problems (M(a)/e definition, M(a)=ln a, ln derivative, chain examples, log differentiation, e limit/doubling/inverse slopes); `day05/exp_log.py` central-difference verification **33/33 pass**.
+- 6 题 + 数值验证 33/33 全过。
+### Where I got stuck / 卡点
+- No math blocker; only the lecture-numbering mismatch above, recorded honestly. No paywall (OCW free). 数学无卡点，仅讲次编号对不上，已如实记录；未遇付费墙。
+### Checkpoint self-check / 过关自测
+- [x] Explain why e is special; derive (a^x)' and (ln x)' / 能讲清 e 的特殊性并推导
+- [x] Logarithmic differentiation for x^x / 会对数求导
+- [ ] Rest of 18.01 (next: Lecture 7 hyperbolic functions & approximation / 双曲函数与近似) + 18.02 — module checkpoint still far. 离模块过关还远。
