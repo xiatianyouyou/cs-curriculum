@@ -57,3 +57,6 @@ Ridge 斜率=Sxy/(Sxx+λ) 平滑收缩、永不为0；lasso 软阈值 λ≥27 �
 ## Day14 随机森林/集成入门 / Random forest & bagging
 - 平均 B 个独立估计方差 σ²/B；相关 ρ 时下限 ρσ²+(1-ρ)σ²/B，去相关（特征随机）才有增益。Averaging cuts variance; correlation sets the floor, feature randomness decorrelates trees.
 - Bootstrap 袋外概率 (1-1/n)^n→1/e≈36.8% 可作验证；5个60%弱分类器多数投票升到68.256%。OOB ~36.8%; majority vote lifts 60% to 68.256%. 12/12.
+
+## Day24 微调/迁移/LoRA Fine-tuning, transfer, LoRA
+迁移阶梯：few-shot 0 参数、探针 1538、LoRA r=8 占 0.272%、adapter 约2.2%、全量100%；80样本探针0.945对原始线性0.571，预训练送的是表示；全量微调灾难性遗忘，小学习率/冻结/LoRA 防。Transfer ladder from 0-param prompting to full FT; LoRA r=8 is 0.272%; probe 0.945 vs raw 0.571 shows representation is the gift; forgetting is fought with freezing, low LR, LoRA. 13/13.

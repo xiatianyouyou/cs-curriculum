@@ -1,0 +1,7 @@
+# Module 6 Day 18 — CNN intro / 卷积神经网络入门
+- Convolution (really cross-correlation: kernel not flipped) slides one small filter over the whole image sharing the same weights everywhere — a feature detector that works at any position. / 卷积（实为交叉相关，滤波器不翻转）让一个小滤波器滑过全图、处处共享同一组权重——在任何位置都管用的特征探测器。
+- Output size (W+2P-K)/S+1 for input W, kernel K, padding P, stride S; pad=1 with 3x3 keeps size ("same" conv). / 输出尺寸 (W+2P-K)/S+1；3x3 配 pad=1 尺寸不变（same 卷积）。
+- Parameter sharing is the win: 32x32x3 -> 64 filters of 3x3 is 1,792 params vs 196,672 fully connected (>100x fewer), because locality + sharing replace position-specific weights. / 参数共享是关键：32x32x3 到 64 个 3x3 滤波器只要 1,792 参数，全连接要 196,672（少 100 倍以上），局部性加共享替代了位置专属权重。
+- Translation equivariance: shift the input, the feature map shifts the same way (verified numerically); pooling then gives small-shift tolerance by downsampling. / 平移等变：输入平移、特征图跟着平移（已数值验证）；池化降采样再给小位移容忍。
+- Filters are learned, not hand-set: one 2x2 filter trained by gradient descent (gradient checked numerically, -0.2697 both ways) went loss 0.713->0.007 and learned w00=+2.28, w01=-2.44 — it discovered the diagonal pattern itself. Sobel is just a hand-made example of what layer 1 learns. / 滤波器是学出来的不是手设的：单个 2x2 滤波器梯度下降训练（梯度数值验 -0.2697 两边一致），损失 0.713→0.007，学出 w00=+2.28、w01=-2.44，自己发现了对角模式；Sobel 只是第一层会学到的东西的手工例子。
+- Evidence: cnn_intro.py 12/12 (manual conv, pad/stride sizes, max/avg pool, param count, equivariance, Sobel response -4, ReLU, size formula 4 configs, gradient check, learned filter).
